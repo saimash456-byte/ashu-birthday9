@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>9 Days to Go - Ashu Janu</title>
+    <style>
+        :root { --rose: #ff4d6d; --flame: #ff9d00; }
+        body, html { margin:0; padding:0; overflow:hidden; font-family:'Georgia', serif; background:#050505; color: white; }
+
+        .stage { display:none; width:100vw; height:100vh; justify-content:center; align-items:center; flex-direction:column; text-align:center; position:absolute; }
+        .active { display:flex; animation:fadeIn 1.5s forwards; }
+
+        /* Candle Styling */
+        .candle-box { position: relative; width: 50px; height: 120px; background: #fff; border-radius: 4px; cursor: pointer; box-shadow: 0 0 20px rgba(255,255,255,0.1); }
+        .wick { position: absolute; top: -10px; left: 50%; width: 4px; height: 10px; background: #333; transform: translateX(-50%); }
+        .flame { 
+            display: none; position: absolute; top: -45px; left: 50%; 
+            width: 20px; height: 35px; background: var(--flame); 
+            border-radius: 50% 50% 20% 20%; transform: translateX(-50%);
+            box-shadow: 0 0 40px 15px rgba(255, 157, 0, 0.6);
+            animation: flicker 0.1s infinite alternate;
+        }
+
+        @keyframes flicker { 0% { transform: translateX(-50%) scale(1); } 100% { transform: translateX(-50%) scale(1.1) rotate(2deg); } }
+
+        /* Letter Stage */
+        #stage2 { background: radial-gradient(circle, #2c1a1a, #000); overflow-y: auto; padding: 30px 15px; }
+        .letter-content { 
+            max-width: 500px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--rose); 
+            padding: 25px; border-radius: 20px; backdrop-filter: blur(10px); text-align: left;
+            box-shadow: 0 0 30px rgba(255, 77, 109, 0.2);
+        }
+
+        .highlight { color: var(--rose); font-weight: bold; text-shadow: 0 0 5px var(--rose); }
+        .btn { background: var(--rose); color: white; border: none; padding: 15px 30px; border-radius: 30px; cursor: pointer; margin-top: 20px; width: 100%; font-weight: bold; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="stage1" class="stage active">
+        <h2 style="color:var(--rose); font-style: italic; margin-bottom: 10px;">Someone left a candle in the dark... 🕯️</h2>
+        <p style="margin-bottom: 40px; color: #aaa;">It's for you! <br>Kya aap mere dil mein roshni karengi, <b>Ashu Janu</b>?</p>
+        
+        <div class="candle-box" onclick="ignite()">
+            <div class="wick"></div>
+            <div class="flame" id="flame"></div>
+        </div>
+        
+        <p style="margin-top: 30px; font-size: 0.8rem; color: #555;">(Tap the candle to light it)</p>
+    </div>
+
+    <div id="stage2" class="stage">
+        <div class="letter-content">
+            <div style="text-align:center; color:var(--rose); font-weight:bold; margin-bottom:15px;">⏳ 9 Days to Go...</div>
+            <h2 style="text-align:center; margin-bottom: 20px;">Meri Pyari Ashu Janu ❤️</h2>
+            
+            <p>Jaise is candle ne andhere ko mita diya, waise hi tumhari mohabbat ne meri zindagi ko roshan kar diya hai.</p>
+            
+            <p><b>Sirf 9 Din Baqi Hain...</b> Aur har din mujhe ye ehsaas dilata hai ke tum mere liye kitni khaas ho.</p>
+
+            <p style="font-style: italic; border-left: 2px solid var(--rose); padding-left: 10px; color: #ddd;">
+                "Tum ho to har din khoobsurat lagta hai, tum na ho to har pal ek intezar ban jata hai..." ⏳
+            </p>
+            
+            <p>Meri pyari <span class="highlight">Ashu Janu</span>, tum meri wo dua ho jo khuda ne barson pehle qubool kar li thi. Tumhari rahat hi mera sukoon hai.</p>
+
+            <div id="moreText" style="display:none;">
+                <p>Tumse door rehna mere liye namumkin hai. Tum meri har saans, har dharkan aur har khayal mein shamil ho.</p>
+                <p>9 din baad tumhara birthday hai, par ye tohfa khuda ne mujhe diya hai tumhari surat mein.</p>
+                <p style="text-align: center; font-weight: bold;" class="highlight">Advance Happy Birthday Meri Rahat-e-Jaan! 🎂💖</p>
+            </div>
+
+            <button class="btn" id="readBtn" onclick="showMore()">Read My Heart ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        function ignite() {
+            document.getElementById('flame').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('stage1').style.display = 'none';
+                document.getElementById('stage2').style.display = 'flex';
+                document.getElementById('stage2').classList.add('active');
+            }, 1500);
+        }
+
+        function showMore() {
+            document.getElementById('moreText').style.display = 'block';
+            document.getElementById('readBtn').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
